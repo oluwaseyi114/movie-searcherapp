@@ -1,24 +1,26 @@
 import { useMovieContext } from "../context/MovieContext";
-import MovieCard from "../component/movieCard";
-import '../css/favourite.css'
-function Favourite(){
-    const{Favourite}=useMovieContext()
 
-return(
-    <div className="favourites">
-        <h1>My favourite movies</h1>
-       {Favourite.length === 0 ? (
-        <p>You haven't. added any favourite yet! </p>
-       )
-       :(
-        <div className="movies-grid">
-        {Favourite.map(movie => <MovieCard key ={movie.id} movie ={movie}/>)}
-        </div>
-       ) }
+import MovieCard from "../component/MovieCard";
 
+import '../css/Favorites.css'
+
+function Favourites() {
+  const { favorites } = useMovieContext()
+
+  return (
+    <div className="favorites">
+      <h1>My Favorite Movies</h1>
+
+      {favorites.length === 0 ? (
+        <p>You haven't added any favorites yet!</p>
+      )
+        : (
+          <div className="movies-grid">
+            {favorites.map(movie => <MovieCard key={movie.id} movie={movie} />)}
+          </div>
+        )}
     </div>
-)
-
-
+  )
 }
-export default Favourite
+
+export default Favourites

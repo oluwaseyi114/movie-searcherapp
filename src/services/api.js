@@ -1,3 +1,6 @@
+const BASE_URI = "https://api.themoviedb.org/3"
+const API_KEY = "e097e35becd93b285cee29c760aad9f2"
+
 export async function getPopularMovies() {
   try {
     const response = await fetch(`${BASE_URI}/movie/popular?api_key=${API_KEY}`)
@@ -26,7 +29,6 @@ export async function searchMovies(query) {
 
     const data = await response.json()
 
-    console.log('Search results:', data.results) // Log the search results for debugging
     return data.results
   } catch (error) {
     console.log('Error Searching for movie', error)

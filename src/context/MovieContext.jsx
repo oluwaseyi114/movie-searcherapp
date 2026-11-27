@@ -1,41 +1,43 @@
-import { createContext,useContext,useState } from 'react'
+import { createContext, useContext, useState } from 'react'
 
-const MovieContext =createContext()
+const MovieContext = createContext()
 
-export const useMovieContext=() => useContext(MovieContext)
+export const useMovieContext = () => useContext(MovieContext)
 
-export const MovieProvider=(children)=>{
-    const[favourite,setFavourite]=useState([])
+export const MovieProvider = ({ children }) => {
+  const [favorites, setFavorites] = useState([])
 
-    const addToFavourite=(movie)=>{
-        setFavourite(prev=> [...prev,movie])
-    }
-    const removeFromFavourite =(movieId)=>{
-        setFavourite(prev=> prev.filter(movie => movie.id !== movieId))
-    }
-    const Isfavourite =(movieId)=>{
-        return favourite.some(movie => movie.id === movieId)
-    }
-    const toggleFavourite = (movie) => {
-        if (Isfavourite(movie.id)) {
-            removeFromFavourite(movie.id)
-            
-        } else {
-            addToFavourite(movie)
-            
-        }
-    }
+  const addToFavorites = (movie) => {
+    setFavorites(prev => [...prev, movie])
+  }
 
-    const value={
-        favourite,
-        addToFavourite,
-        Isfavourite,
-        toggleFavourite
+  const removeFromFavorites = (movieId) => {
+    setFavorites(prev => prev.filter(movie => movie.id !== movieId))
+  }
+
+  const isFavorite = (movieId) => {
+    return favorites.some(movie => movie.id === movieId)
+  }
+
+  const toggleFavorite = (movie) => {
+    if (isFavorite(movie.id)) {
+      removeFromFavorites(movie.id)
+    } else {
+      addToFavorites(movie)
     }
-    return(
-        <MovieContext.Provider value={value}>
-            
-         {children}   
-        </MovieContext.Provider>
-    )
+  }
+
+  const value = {
+    favorites,
+    addToFavorites,
+    removeFromFavorites,
+    isFavorite,
+    toggleFavorite
+  }
+
+  return (
+    <MovieContext.Provider value={value} >
+      {children}
+    </MovieContext.Provider>
+  )
 }

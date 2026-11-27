@@ -1,15 +1,17 @@
-function NavBar(){
+ import { Link } from "react-router-dom"
+import '../css/Navbar.css'
 
-    return(
-        <nav className="navbar">
-            <div className="navbar-brands">Movie App</div>
-            <div className="navbar-links">
-                <a href="">Home</a>
-                <a href="/favourite">Fvourite</a>
-                <link to >Home</link>
-                <link to >Favourite</link>
-            </div>
-        </nav>
-    )
+function NavBar() {
+
+  return (
+    <nav className="navbar">
+      <div className="navbar-brand">Movie App</div>
+      <div className="navbar-links">
+        <Link to="/">Home</Link>
+        <Link to="/favorites">Favorites</Link>
+      </div>
+    </nav>
+  )
 }
+
 export default NavBar

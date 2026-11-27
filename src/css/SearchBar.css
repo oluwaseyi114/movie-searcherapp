@@ -1,4 +1,4 @@
-/* .search-bar {
+ .search-bar {
   max-width: 600px;
   margin: 0 auto 2rem;
   display: flex;
@@ -34,12 +34,7 @@
 
 .search-bar button:hover {
    background-color: #f40612;
-} */
-
-
-
-
-
+} 
 
 
 .search-bar {
